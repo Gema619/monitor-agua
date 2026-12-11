@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitor de agua</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <div class="contenedor encabezado">
+      <div class="gota" aria-hidden="true">💧</div>
+      <div>
+        <h1>Monitor de agua</h1>
+        <p>Lecturas de tu sistema</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div class="barra">
+      <span class="estado-conexion">
+        <span id="puntoConexion" class="punto"></span>
+        <span id="mensajeConexion">Conectando con ThingSpeak…</span>
+      </span>
+      <button id="botonActualizar" type="button">Actualizar</button>
+    </div>
+
+    <p id="mensajeError" class="mensaje-error" role="alert" hidden></p>
+
+    <section class="rejilla" aria-label="Lecturas actuales">
+      <article class="tarjeta">
+        <p class="rotulo">Flujo de agua</p>
+        <div class="valor">
+          <span id="flujo">—</span>
+          <span class="unidad">L/min</span>
+        </div>
+        <p class="nota">ThingSpeak · Field 1</p>
+      </article>
+
+      <article class="tarjeta">
+        <p class="rotulo">Nivel del sensor</p>
+        <div class="valor"><span id="nivel">—</span></div>
+        <p class="nota">Lectura analógica · Field 2</p>
+      </article>
+
+      <article class="tarjeta">
+        <p class="rotulo">Estado del tanque</p>
+        <div id="estadoTanque" class="estado-tanque">Esperando dato</div>
+        <p class="nota">Field 3 · 0 = llenando, 1 = lleno</p>
+      </article>
+
+      <article class="tarjeta">
+        <p class="rotulo">Última actualización</p>
+        <div id="hora" class="hora">—</div>
+        <p class="nota">Hora local de este teléfono</p>
+      </article>
+    </section>
+
+    <section class="grafica">
+      <h2>Tendencia del flujo</h2>
+      <p>Últimas lecturas recibidas</p>
+      <svg viewBox="0 0 600 150" role="img"
+           aria-label="Gráfico reciente del flujo">
+        <polyline id="lineaFlujo" class="linea" points=""></polyline>
+        <g id="puntosFlujo"></g>
+      </svg>
+    </section>
+
+    <footer>
+      Proyecto escolar de monitoreo de agua · Actualización cada 20 segundos
+    </footer>
+  </main>
+</body>
+</html>
